@@ -28,7 +28,7 @@ button.dng{color:#c0392b}
 .chip i{width:18px;height:18px;border-radius:50%;display:block;flex:none}
 .chip input{border:0;background:transparent;width:96px;padding:0;outline:0;font-size:13px}
 .wrap{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:14px}
-.grid{display:grid;grid-template-columns:48px repeat(7,minmax(118px,1fr));min-width:880px}
+.grid{display:grid;grid-template-columns:54px repeat(7,minmax(132px,1fr));min-width:978px}
 .hd{padding:10px 6px;text-align:center;font-weight:700;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--sf);z-index:3}
 .tc{position:relative}
 .tc span{position:absolute;right:6px;font-size:11px;color:var(--mu);transform:translateY(-7px)}
@@ -36,11 +36,11 @@ button.dng{color:#c0392b}
 .col{position:relative;border-left:1px solid var(--ln);--row:42px}
 .edit .col{cursor:cell;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--row) - 1px),var(--ln) calc(var(--row) - 1px),var(--ln) var(--row))}
 .view .col{background:none}
-.blk{position:absolute;left:3px;right:3px;border-radius:9px;padding:3px 7px;overflow:hidden;color:#1b1b1b;font-size:13px;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
-.blk b{display:block;font-size:11px;opacity:.7;font-weight:600}
-.blk.tiny{padding:1px 6px;font-size:11px;line-height:1.15;white-space:nowrap;text-overflow:ellipsis}
-.blk.tiny b{display:inline;margin-right:4px;font-size:10px}
-.blk.micro{padding:0;border-radius:4px;min-height:0;font-size:0;line-height:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.blk{position:absolute;left:3px;right:3px;border-radius:9px;padding:4px 7px;overflow:hidden;color:#1b1b1b;font-size:14px;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);cursor:pointer}
+.blk b{display:block;font-size:12px;opacity:.75;font-weight:600}
+.blk.tiny{padding:2px 6px;font-size:12px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis}
+.blk.tiny b{display:inline;margin-right:4px;font-size:11px}
+.blk.micro{padding:1px 5px;border-radius:5px;min-height:0;font-size:10px;line-height:1.1;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);white-space:nowrap;text-overflow:ellipsis}
 .blk.micro b{display:none}
 .blk.micro:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .view .blk{cursor:default;box-shadow:none;border-radius:12px;font-size:14px;font-weight:600}
@@ -87,7 +87,7 @@ button.dng{color:#c0392b}
 <script>
 const KEY='rutina-semanal-v1',DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const PAL=['#ffadad','#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#a0c4ff','#bdb2ff','#ffc6ff'];
-const PPM=1.4;
+const PPM=1.7;
 const DAILY_TEMPLATE=[
  [390,395,'Despertarme','#ffadad'],
  [395,400,'Vestirme','#ffd6a5'],
