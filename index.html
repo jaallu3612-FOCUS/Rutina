@@ -88,11 +88,47 @@ button.dng{color:#c0392b}
 const KEY='rutina-semanal-v1',DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const PAL=['#ffadad','#ffd6a5','#fdffb6','#caffbf','#9bf6ff','#a0c4ff','#bdb2ff','#ffc6ff'];
 const PPM=1.4;
-let S={title:'Rutina',startH:6,endH:24,blocks:[],legend:{},mode:'edit',view:'rut',ev:{}},M=null,armed=false;
+const DAILY_TEMPLATE=[
+ [390,395,'Despertarme','#ffadad'],
+ [395,400,'Vestirme','#ffd6a5'],
+ [400,408,'Lavarme la cara + agua fría/hielo + crema','#fdffb6'],
+ [410,445,'Salir de casa a correr','#caffbf'],
+ [445,450,'Llegar a casa / mini bocata','#9bf6ff'],
+ [450,455,'Ducha','#a0c4ff'],
+ [455,457,'Vestirme','#bdb2ff'],
+ [457,467,'Peinarme / arreglarme el pelo','#ffc6ff'],
+ [470,480,'Preparar mochila y salir de casa','#ffadad'],
+ [480,870,'Instituto','#ffd6a5'],
+ [875,885,'Preparar mesa y comida','#fdffb6'],
+ [885,915,'Comer','#caffbf'],
+ [920,990,'Hacer deberes (depende de cuánto haya)','#9bf6ff'],
+ [990,1035,'Hacer ejercicios de la hoja','#a0c4ff'],
+ [1035,1080,'Lectura','#bdb2ff'],
+ [1080,1125,'Aprender una habilidad nueva / investigar','#ffc6ff'],
+ [1125,1170,'Correr','#caffbf'],
+ [1170,1185,'Llegar de correr / descansar un poco','#9bf6ff'],
+ [1185,1200,'Ducharme','#a0c4ff'],
+ [1200,1210,'Desodorante + skincare','#bdb2ff'],
+ [1210,1220,'Tiempo libre','#ffc6ff'],
+ [1220,1260,'Cenar (máximo hasta las 21:00)','#ffd6a5'],
+ [1260,1262,'Limpiar los dientes (2 min)','#fdffb6'],
+ [1265,1275,'Preparar la ropa para mañana','#caffbf'],
+ [1275,1285,'Preparar la mochila','#9bf6ff'],
+ [1285,1290,'Prepararme para dormir','#a0c4ff']
+];
+const makeTemplate=()=>DAYS.flatMap((_,d)=>DAILY_TEMPLATE.map(([s,e,t,c],i)=>({id:'base-'+d+'-'+i,d,s,e,t,c})));
+let S={title:'Rutina',startH:6,endH:22,blocks:makeTemplate(),legend:{},mode:'edit',view:'rut',ev:{}},M=null,armed=false;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const p2=n=>String(n).padStart(2,'0'),fmt=m=>p2(Math.floor(m/60))+':'+p2(m%60);
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+try{
+ const r=localStorage.getItem(KEY);
+ if(r){
+  const saved=JSON.parse(r);
+  S=Object.assign(S,saved);
+  if(!Array.isArray(saved.blocks)||saved.blocks.length===0)S.blocks=makeTemplate();
+ }
+}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
 function range(){let a=S.startH*60,b=S.endH*60;const bl=S.blocks;
