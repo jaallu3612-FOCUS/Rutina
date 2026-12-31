@@ -126,14 +126,14 @@ try{
  if(r){
   const saved=JSON.parse(r);
   S=Object.assign(S,saved);
-  if(saved.routineTemplateVersion!==1){
+  if(saved.routineTemplateVersion!==2){
    S.blocks=makeTemplate();
    S.startH=6;S.endH=22;
-   S.routineTemplateVersion=1;
+   S.routineTemplateVersion=2;
    localStorage.setItem(KEY,JSON.stringify(S));
   }
  }else{
-  S.routineTemplateVersion=1;
+  S.routineTemplateVersion=2;
   localStorage.setItem(KEY,JSON.stringify(S));
  }
 }catch(e){}
