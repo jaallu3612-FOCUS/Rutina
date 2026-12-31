@@ -126,7 +126,15 @@ try{
  if(r){
   const saved=JSON.parse(r);
   S=Object.assign(S,saved);
-  if(!Array.isArray(saved.blocks)||saved.blocks.length===0)S.blocks=makeTemplate();
+  if(saved.routineTemplateVersion!==1){
+   S.blocks=makeTemplate();
+   S.startH=6;S.endH=22;
+   S.routineTemplateVersion=1;
+   localStorage.setItem(KEY,JSON.stringify(S));
+  }
+ }else{
+  S.routineTemplateVersion=1;
+  localStorage.setItem(KEY,JSON.stringify(S));
  }
 }catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
